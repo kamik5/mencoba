@@ -1,0 +1,62 @@
+// ---------- helper ----------
+const qs = (s,o=document)=>o.querySelector(s);
+const qsa = (s,o=document)=>o.querySelectorAll(s);
+
+// ---------- tab switch ----------
+qsa('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const target = btn.dataset.tab;
+    qsa('.tab-btn').forEach(b=>b.classList.remove('active'));
+    qsa('.tab-content').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    qs(`#${target}`).classList.add('active');
+  });
+});
+
+// ---------- load data ----------
+async function loadData(){
+  const [content, refs, materi] = await Promise.all([
+    fetch('data/content.json').then(r=>r.json()),
+    fetch('data/refs.json').then(r=>r.json()),
+    fetch('data/materi.json').then(r=>r.json())
+  ]);
+  renderProjects(content.dpkpProjects, 'dpkp-projects');
+  renderCases(content.tbdpCases, 'tbdp-cases');
+  renderRefs(refs, 'ref-list');
+  renderMateri(materi, 'materi-list');
+}
+loadData();
+
+// ---------- render functions ----------
+function renderProjects(list, id){
+  qs(`#${id}`).innerHTML = list.map(p=>`
+    <div class="card">
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <a href="${p.url}" target="_blank">Lihat Project →</a>
+    </div>`).join('');
+}
+function renderCases(list, id){
+  qs(`#${id}`).innerHTML = list.map(c=>`
+    <div class="card">
+      <h3>${c.title}</h3>
+      <p>${c.summary}</p>
+      <a href="${c.pdf}" target="_blank">Buka PDF →</a>
+    </div>`).join('');
+}
+function renderRefs(list, id){
+  qs(`#${id}`).innerHTML = list.map(r=>`
+    <div class="card">
+      <h3>${r.title}</h3>
+      <p>${r.type} – ${r.source}</p>
+      <a href="${r.link}" target="_blank">Kunjungi →</a>
+    </div>`).join('');
+}
+function renderMateri(list, id){
+  qs(`#${id}`).innerHTML = list.map(m=>`
+    <div class="card">
+      <h3>${m.title}</h3>
+      <p>${m.desc}</p>
+      <a href="${m.file}" target="_blank">Unduh PDF →</a>
+    </div>`).join('');
+}

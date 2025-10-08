@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DKV & Teori Belajar – Learning Hub</title>
+  <style>
+    :root{--primary:#0d6efd;--light:#f8f9fa;--dark:#212529;--radius:8px;--shadow:0 2px 6px rgba(0,0,0,.10)}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+    body{background:var(--light);color:var(--dark);line-height:1.5}
+    header{background:var(--primary);color:#fff;padding:2rem 1rem;text-align:center}
+    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:1rem;background:#fff;box-shadow:var(--shadow)}
+    .tab-btn{border:none;background:#e9ecef;padding:.6rem 1.2rem;border-radius:var(--radius);cursor:pointer;font-weight:600}
+    .tab-btn.active,.tab-btn:hover{background:var(--primary);color:#fff}
+    main{max-width:1000px;margin:auto;padding:1.5rem 1rem}
+    .tab-content{display:none}.tab-content.active{display:block}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:1rem}
+    .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem;display:flex;flex-direction:column}
+    .card h3{margin-bottom:.5rem;color:var(--primary)}
+    .card a{margin-top:auto;align-self:flex-start;color:var(--primary);text-decoration:none;font-weight:600}
+    footer{text-align:center;padding:2rem 1rem;font-size:.8rem;color:#6c757d}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Multimedia Web-Based Learning</h1>
+    <p>Desain Pesan & Komunikasi Pembelajaran | Teori Belajar & Pembelajaran</p>
+  </header>
+
+  <nav>
+    <button class="tab-btn active" data-tab="dpkp">Desain Pesan & Komunikasi Pembelajaran</button>
+    <button class="tab-btn" data-tab="tbdp">Teori Belajar & Pembelajaran</button>
+    <button class="tab-btn" data-tab="refs">Referensi & Sumber Belajar</button>
+  </nav>
+
+  <main>
+    <section id="dpkp" class="tab-content active">
+      <h2>Project Desain Pesan & Komunikasi Pembelajaran</h2>
+      <div id="dpkp-projects" class="card-grid">Loading...</div>
+    </section>
+
+    <section id="tbdp" class="tab-content">
+      <h2>Studi Kasus Teori Belajar & Pembelajaran</h2>
+      <div id="tbdp-cases" class="card-grid">Loading...</div>
+    </section>
+
+    <section id="refs" class="tab-content">
+      <h2>Referensi & Sumber Belajar</h2>
+      <div id="ref-list" class="card-grid">Loading...</div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Dikembangkan untuk keperluan pendidikan tinggi – bisa diedit bebas.</small>
+  </footer>
+
+  <script>
+    /* ---------- tab switch ---------- */
+    document.querySelectorAll('.tab-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(p=>p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    /* ---------- data (edit di sini saja) ---------- */
+    const data = {
+      dpkpProjects:[
+        {title:"Video Motion – Model ADDIE",desc:"Video 3 menit dengan pendekatan ADDIE.",url:"https://youtube.com/watch?v=xxxxxxxx"},
+        {title:"Infografis Mayer",desc:"Infografik interaktif 12 prinsip multimedia.",url:"https://drive.google.com/file/d/xxxx/view"}
+      ],
+      tbdpCases:[
+        {title:"Studi Kasus Vygotsky",summary:"Scaffolding pada kuliah statistik.",pdf:"pdf/vygotsky-case.pdf"},
+        {title:"Studi Kasus Behaviorisme",summary:"Penerapan penguatan positif di kuis daring.",pdf:"pdf/behaviorism-case.pdf"}
+      ],
+      refs:[
+        {title:"Mayer – Multimedia Learning",type:"Video",source:"YouTube",link:"https://youtube.com/watch?v=xxxxxxxx"},
+        {title:"Prinsip Desain Pesan",type:"Artikel",source:"Blogspot",link:"https://example.blogspot.com/prinsip.html"},
+        {title:"Teori Konstruktivisme",type:"Artikel",source:"Blogspot",link:"https://example.blogspot.com/konstruktivisme.html"}
+      ]
+    };
+
+    /* ---------- render ---------- */
+    function renderProjects(list){document.getElementById('dpkp-projects').innerHTML=list.map(p=>`<div class=card><h3>${p.title}</h3><p>${p.desc}</p><a href=${p.url} target=_blank>Lihat Project →</a></div>`).join('');}
+    function renderCases(list){document.getElementById('tbdp-cases').innerHTML=list.map(c=>`<div class=card><h3>${c.title}</h3><p>${c.summary}</p><a href=${c.pdf} target=_blank>Buka PDF →</a></div>`).join('');}
+    function renderRefs(list){document.getElementById('ref-list').innerHTML=list.map(r=>`<div class=card><h3>${r.title}</h3><p>${r.type} – ${r.source}</p><a href=${r.link} target=_blank>Kunjungi →</a></div>`).join('');}
+
+    renderProjects(data.dpkpProjects);
+    renderCases(data.tbdpCases);
+    renderRefs(data.refs);
+  </script>
+</body>
+</html>
